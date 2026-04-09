@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch Tracker | Live Space Dashboard</title>
+    <meta name="description" content="Live monitoring station for worldwide upcoming rocket launches.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    
+    <header class="top-nav">
+        <div class="logo">
+            <svg class="icon-satellite" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 22A11 11 0 0 1 2 11M17 22A15 15 0 0 1 2 7M21 22A19 19 0 0 1 2 3"/><path d="M12 12a1 1 0 0 0-1-1 1 1 0 0 0-1 1 1 1 0 0 0 1 1z"/></svg>
+            <h1>Launch Tracker</h1>
+        </div>
+        <div class="status-indicator">
+            <span class="pulse"></span>
+            LIVE SYSTEM
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section: Next Launch -->
+        <section id="next-launch-section" class="featured-launch glass-panel loading">
+            <div class="loader">Scanning for launches...</div>
+            
+            <div class="featured-content" style="display: none;">
+                <div class="launch-header">
+                    <span class="badge">NEXT UP</span>
+                    <h2 id="hero-mission-name">Loading Mission...</h2>
+                    <p id="hero-rocket-name" class="subtitle">---</p>
+                </div>
+
+                <div class="countdown-widget">
+                    <div class="countdown-label">T-MINUS</div>
+                    <div class="time-blocks" id="countdown-timer">
+                        <div class="time-box"><span id="days">00</span><small>DAYS</small></div>
+                        <div class="colon">:</div>
+                        <div class="time-box"><span id="hours">00</span><small>HRS</small></div>
+                        <div class="colon">:</div>
+                        <div class="time-box"><span id="minutes">00</span><small>MIN</small></div>
+                        <div class="colon">:</div>
+                        <div class="time-box"><span id="seconds" class="scrolling">00</span><small>SEC</small></div>
+                    </div>
+                </div>
+
+                <div class="launch-details">
+                    <div class="detail-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 1.892.402 3.13 1.5 4.5L12 22l6.5-7.5c1.098-1.37 1.5-2.608 1.5-4.5a8 8 0 0 0-8-8z"/></svg>
+                        <div class="detail-text">
+                            <span class="label">LOCATION</span>
+                            <strong id="hero-location">---</strong>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <div class="detail-text">
+                            <span class="label">TARGET DATE</span>
+                            <strong id="hero-date">---</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-bg-image" id="hero-bg" style="display: none;"></div>
+            <div class="overlay-gradient"></div>
+        </section>
+
+        <!-- Upcoming queue Grid -->
+        <section class="upcoming-queue">
+            <div class="section-heading">
+                <h3>UPCOMING IN ORBIT</h3>
+                <div class="line"></div>
+            </div>
+            
+            <div class="queue-grid" id="queue-grid">
+                <!-- Javascript will inject cards here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Data provided by REST API • Designed for Space Command</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
